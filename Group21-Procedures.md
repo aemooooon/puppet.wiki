@@ -221,3 +221,5 @@ restrict source notrap nomodify noquery
 <%= server %>
 <%= fudge %>
 ```
+
+4. go to the file "/etc/puppet/manifests/nodes.pp", add the code "include ntp_service".
