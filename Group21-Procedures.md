@@ -49,3 +49,32 @@ then run
 > sudo puppet agent --server=group21mgmt.foo.org.nz --no-daemonize --verbose --onetime
 
 all green is good.
+
+## Create sudo module
+1. create file structure under the "/etc/puppet/modules"
+```bash
+sudo
+sudo/files
+sudo/templates
+sudo/manifests
+sudo/manifests/init.pp
+```
+2. edit the init.pp file
+```bash
+class sudo {
+    package { 'sudo':
+        ensure => present,
+    }
+    file { '/etc/sudoers':
+        owner => "root",
+        group => "root",
+        mode => 0440,
+        source => "puppet:///modules/sudo/etc/sudoers",
+        require => Package['sudo'],
+    }
+}
+```
+
+3. copy sudoers files
+>cp /etc/sudoers /etc/puppet/modules/sudo/files/etc/sudoers
+
