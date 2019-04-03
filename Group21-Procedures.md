@@ -90,3 +90,5 @@ class sudo {
 3. copy sudoers files
 >cp /etc/sudoers /etc/puppet/modules/sudo/files/etc/sudoers
 
+4. add the code "include sudo" to "/etc/puppet/manifests/nodes.pp"
+
