@@ -1,0 +1,5 @@
+# Common Procedures
+
+# Puppet
+
+# Nagios
