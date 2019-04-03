@@ -50,6 +50,18 @@ then run
 
 all green is good.
 
+create the file "/etc/puppet/manifests/nodes.pp", for example:
+```bash
+node 'group21db' {
+    package { 'vim': ensure => present }
+}
+```
+
+then create the file "/etc/puppet/manifests/site.pp":
+```bash
+import 'nodes.pp'
+```
+
 ## Create sudo module
 1. create file structure under the "/etc/puppet/modules"
 ```bash
