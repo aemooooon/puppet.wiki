@@ -100,3 +100,48 @@ class sudo {
 
 4. add the code "include sudo" to "/etc/puppet/manifests/nodes.pp"
 
+## Create NTP module
+1. create file structure under the "/etc/puppet/modules"
+```bash
+ntp_service
+ntp_service/files
+ntp_service/templates
+ntp_service/manifests
+ntp_service/manifests/init.pp
+```
+2. edit the init.pp file
+```bash
+class ntp_service {
+    include install, config, service
+}
+class ntp_service::install {
+    package { "ntp":
+    ensure => present,
+    }
+}
+class ntp_service::config {
+    if $hostname == "group21mgmt" {
+        $restrict = "restrict 10.25.0.0 mask 255.255.0.0 nomodify notrap"
+        $server = "server 127.127.1.0"
+        $fudge = "127.127.1.0 stratum 10"
+    } else {
+        $restrict = ""
+        $server = "server group21mgmt.foo.org.nz prefer"
+        $fudge = ""
+    }
+
+file { "/etc/ntp.conf":
+    ensure => present,
+    owner => "root",
+    group => "root",
+    mode => 0444,
+    content => template("ntp_service/ntp.conf.erb"),
+    }
+}
+class ntp_service::service {
+    service { "ntp":
+    ensure => running,
+    enable => true,
+    }
+}
+```
