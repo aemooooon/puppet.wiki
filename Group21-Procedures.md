@@ -62,6 +62,14 @@ then create the file "/etc/puppet/manifests/site.pp":
 import 'nodes.pp'
 ```
 
+## Set alias command with run agent
+1. add below code to the file "~/.bash_aliases":
+>alias runagent='sudo puppet agent --server=group21mgmt.foo.org.nz --no-daemonize --verbose --onetime'
+
+2. run command "source alias"
+
+3. do some procedure on all agent server.
+
 ## Create sudo module
 1. create file structure under the "/etc/puppet/modules"
 ```bash
