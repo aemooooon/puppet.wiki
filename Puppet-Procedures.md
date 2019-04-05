@@ -372,3 +372,69 @@ collation-server      = utf8mb4_general_ci
 # use this group for options that older servers don't understand
 [mariadb-10.0]
 ```
+2. put the code below to install.pp file.
+```bash
+class mariadb::install {
+    package { "mariadb-server" :
+    ensure => present,
+    require => User["mysql"],
+    }
+    user { "mysql":
+        ensure => present,
+        comment => "MariaDB user",
+        gid => "mysql",
+        shell => "/bin/false",
+        require => Group["mysql"],
+    }
+group { "mysql" :
+    ensure => present,
+    }
+}
+```
+
+3. put the code below to config.pp file.
+```bash
+class mariadb::config {
+    file { "/etc/mysql/mariadb.conf.d/50-server.cnf":
+        ensure => present,
+        source => "puppet:///modules/mariadb/50-server.cnf",
+        mode => 0444,
+        owner => "root",
+        group => "root",
+        require => Class["mariadb::install"],
+        notify => Class["mariadb::service"],
+        }
+}
+```
+
+4. put the code below to service.pp file.
+```bash
+class mariadb::service {
+    service { "mysql" :
+    ensure => running,
+    hasstatus => true,
+    hasrestart => true,
+    enable => true,
+    require => Class["mariadb::config"],
+}
+}
+```
+
+4. put the code below to init.pp file.
+```bash
+class mariadb {
+    include mariadb::install, mariadb::config, mariadb::service
+}
+```
+
+5. Change the nodes.pp file which is locate the "/etc/puppet/manifests/nodes.pp":
+```bash
+node 'group21db.foo.org.nz' {
+    package { 'vim': ensure => present }
+    include sudo
+    include ntp_service
+    include puppetasservice
+    include ssh
+    include mariadb
+}
+```
