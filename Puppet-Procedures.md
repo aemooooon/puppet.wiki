@@ -223,3 +223,9 @@ restrict source notrap nomodify noquery
 ```
 
 4. go to the file "/etc/puppet/manifests/nodes.pp", add the code "include ntp_service".
+```bash
+node 'group21db' {
+    package { 'vim': ensure => present }
+    include ntp_service
+}
+```
