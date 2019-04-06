@@ -1,7 +1,7 @@
 # Table of Content
-- [Puppet](#Table of Content)
+- Puppet
   * [Preparaton for puppet](#Preparaton-for-puppet)
-  * [## Set up the puppetmaster](#Set-up-the-puppetmaster)
+  * [Set up the puppetmaster](#Set-up-the-puppetmaster)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
