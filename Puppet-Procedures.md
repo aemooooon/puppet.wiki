@@ -1,5 +1,5 @@
-# Table of Content
-- Puppet
+# Puppet
+- Table of Content
   * [Preparaton for puppet](#Preparaton-for-puppet)
   * [Set up the puppetmaster](#Set-up-the-puppetmaster)
 
