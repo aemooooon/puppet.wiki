@@ -552,3 +552,18 @@ Subsystem sftp /usr/lib/openssh/sftp-server
 # and ChallengeResponseAuthentication to 'no'.
 UsePAM yes
 ```
+
+## Create Nagios module
+1. Create file structure under the /etc/puppet/modules/nagios/
+```bash
+nagios
+├── files
+│   ├── htpasswd.users
+│   └── nagios.cfg
+├── manifests
+│   ├── config.pp
+│   ├── init.pp
+│   ├── install.pp
+│   └── service.pp
+└── templates
+```
