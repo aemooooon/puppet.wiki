@@ -233,7 +233,7 @@ node 'group21db' {
 }
 ```
 
-## Create Mariadb module
+## Create MariaDB module
 1. create file structure under the "/etc/puppet/modules"
 ```bash
 mariadb
