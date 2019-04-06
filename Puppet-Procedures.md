@@ -722,5 +722,9 @@ class nagios::config {
         mode => 0444,
     }
 }
-
 ```
+
+Notes: There are a couple of things we need to be really careful.
+1. If there are some error about dependency and "postfix", just check "/etc/postfix/main.cf" file, if there is a dot in the end of the hostname such as "myhostname = group21mgmt.foo.org.nz.", it should take the dot off.
+2. When any changes on config.pp file, we can run command "sudo nagios3 -v /etc/nagios3/nagios.cfg", most of the error will display out the screen. It's good for troubleshooting the problems.
+3. After any changes we might need "systemctl restrat nagios3.service" command to restart services.
