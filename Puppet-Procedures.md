@@ -2,6 +2,14 @@
 - Table of Content
   * [Preparaton for puppet](#Preparaton-for-puppet)
   * [Set up the puppetmaster](#Set-up-the-puppetmaster)
+  * [Set up an agent](#Set-up-an-agent)
+  * [Set alias command with run agent](#Set-alias-command-with-run-agent)
+  * [Create sudo module](#Create-sudo-module)
+  * [Create NTP module](#Create-NTP-module)
+  * [Create MariaDB module](#Create-MariaDB-module)
+  * [Create Puppet Server module](#Create-Puppet-Server-module)
+  * [Create SSH module](#Create-SSH-module)
+  * [Create Nagios module](#Create-Nagios-module)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
