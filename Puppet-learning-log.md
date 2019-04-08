@@ -744,6 +744,8 @@ class nagios::config {
 
 > GRANT SELECT ON nagiosdb.* to 'nagios'@'<mgmt server's ip address' IDENTIFIED BY 'mypasswd';
 
+> sudo ufw allow from 10.25.137.155 to any port 3306
+
 > systemctl status mysql.service
 
 2. On MGMT server, change /etc/puppet/modules/mariadb/files/50-server.conf, to make sure:
