@@ -735,6 +735,26 @@ class nagios::config {
 }
 ```
 
+### Troubleshooting Nagios Checks
+1. check the MariaDB server whether running correct.
+
+> sudo -i # to entry root user to log on local MariaDB
+
+> mysql -u root
+
+> GRANT SELECT ON nagiosdb.* to 'nagios'@'<mgmt server's ip address' IDENTIFIED BY 'mypasswd';
+
+> systemctl status mysql.service
+
+2. On MGMT server, change /etc/puppet/modules/mariadb/files/50-server.conf, to make sure:
+
+> bind-address = 0.0.0.0 
+
+3. The check command location:
+
+> /usr/lib/nagios/plugins/check_mysql
+
+
 Notes: There are a couple of things we need to be really careful.
 1. If there are some error about dependency and "postfix", just check "/etc/postfix/main.cf" file, if there is a dot in the end of the hostname such as "myhostname = group21mgmt.foo.org.nz.", it should take the dot off.
 2. When any changes on config.pp file, we can run command "sudo nagios3 -v /etc/nagios3/nagios.cfg", most of the error will display out the screen. It's good for troubleshooting the problems.
