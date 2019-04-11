@@ -768,7 +768,7 @@ Notes: There are a couple of things we need to be really careful.
 ## NRPE
 1. Create nrpe module with puppet.
 * package name: nagios-nrpe-server
-* config file: /etc/nagios/nrpe.cfg
+* config file with command what we need change: /etc/nagios/nrpe.cfg
 ```bash
 allowed_hosts=group21mgmt.foo.org.nz
 command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda1 # command "df" show device list
@@ -800,4 +800,4 @@ command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda
         mode => 0444,
     }  
 ```
-Notes: The command to do this is check_nrpe_1arg!check_hd. This command is defined in the file /etc/nagios-plugins/config/check_nrpe.cfg. The single argument, check_hd, is the name of the command we set up in the nrpe.cfg file on the remote system.
+Notes: The command to do this is check_nrpe_1arg!check_hd. This command is defined in the file /etc/nagios-plugins/config/check_nrpe.cfg. The single argument, check_hd, is the name of the command we set up in the nrpe.cfg file on the remote system. #check_sda1
