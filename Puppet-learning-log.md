@@ -760,8 +760,8 @@ class nagios::config {
 
 Notes: There are a couple of things we need to be really careful.
 1. If there are some error about dependency and "postfix", just check "/etc/postfix/main.cf" file, if there is a dot in the end of the hostname such as "myhostname = group21mgmt.foo.org.nz.", it should take the dot off.
-2. When any changes on config.pp file, we can run command "sudo nagios3 -v /etc/nagios3/nagios.cfg", most of the error will display out the screen. It's good for troubleshooting the problems.
-3. After any changes we might need "systemctl restrat nagios3.service" command to restart services.
+2. When any changes on config.pp file, we can run command "`sudo nagios3 -v /etc/nagios3/nagios.cfg`", most of the error will display out the screen. It's good for troubleshooting the problems.
+3. After any changes we might need "`systemctl restrat nagios3.service`" command to restart services.
 4. About config.pp, if we have change the host,hostgroup,services, we can mv the file under /etc/nagios3/conf.d/, that is like clear cache, and we can see the changing result immediately.
 5. In the file "/etc/nagios3/conf.d/hostgroups_nagios2.cfg", I have commit "A list of your ssh-accessible servers". The original error is "duplicate define hostgroup"
 
