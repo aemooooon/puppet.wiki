@@ -10,6 +10,7 @@
   * [Create Puppet Server module](#Create-Puppet-Server-module)
   * [Create SSH module](#Create-SSH-module)
   * [Create Nagios module](#Create-Nagios-module)
+  * [NRPE](#NRPE)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
@@ -763,3 +764,7 @@ Notes: There are a couple of things we need to be really careful.
 3. After any changes we might need "systemctl restrat nagios3.service" command to restart services.
 4. About config.pp, if we have change the host,hostgroup,services, we can mv the file under /etc/nagios3/conf.d/, that is like clear cache, and we can see the changing result immediately.
 5. In the file "/etc/nagios3/conf.d/hostgroups_nagios2.cfg", I have commit "A list of your ssh-accessible servers". The original error is "duplicate define hostgroup"
+
+## NRPE
+1. Create nrpe module with puppet.
+2. 
