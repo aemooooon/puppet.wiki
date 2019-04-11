@@ -776,7 +776,7 @@ command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda
 2. Nagios Server Configuration
 * Install nagios-nrpe-plugin package
     > sudo apt install nagios-nrpe-plugin
-* create hostgourp and service
+* create hostgourp and service # for entire config.pp file see GitHub_puppet
 ```bash
     nagios_hostgroup { 'remote-disks':
         target => '/etc/nagios3/conf.d/ppt_hostgroups.cfg',
