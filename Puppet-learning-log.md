@@ -771,11 +771,11 @@ Notes: There are a couple of things we need to be really careful.
 * config file: /etc/nagios/nrpe.cfg
 ```bash
 allowed_hosts=group21mgmt.foo.org.nz
-command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda1
+command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda1 # command "df" show device list
 ```
 2. Nagios Server Configuration
 * Install nagios-nrpe-plugin package
-> sudo apt install nagios-nrpe-plugin
+    > sudo apt install nagios-nrpe-plugin
 * create hostgourp and service
 ```bash
     nagios_hostgroup { 'remote-disks':
