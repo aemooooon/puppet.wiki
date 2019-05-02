@@ -858,3 +858,4 @@ nagios_contact { 'wangh21':
         mode => 0444,
     }
 ```
+6. Test: just change disk check rule from `/etc/puppet/modules/nrep/files/nrep.cfg`, this will make a problem.
