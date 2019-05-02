@@ -11,6 +11,7 @@
   * [Create SSH module](#Create-SSH-module)
   * [Create Nagios module](#Create-Nagios-module)
   * [NRPE](#NRPE)
+  * [Nagios Notifications](#Nagios-Notifications)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
@@ -801,3 +802,26 @@ command[check_hda1]=/usr/lib/nagios/plugins/check_disk -w 20% -c 10% -p /dev/hda
     }  
 ```
 Notes: The command to do this is check_nrpe_1arg!check_hd. This command is defined in the file /etc/nagios-plugins/config/check_nrpe.cfg. The single argument, check_hd, is the name of the command we set up in the nrpe.cfg file on the remote system. #check_sda1
+
+## Nagios Notifications
+1. Create a Slack Workspace and a channel under it. When we done it, its need install nagios app to it, and we can get domain name(Workspace url) and token. In this particular case, we just use our Systemadmin class Workspace, and we create our team channel named group21chanel.
+2. Install the Per modules "libwww-perl", "libcrypt-ssleay-perl".
+3. [Download](https://raw.github.com/tinyspeck/services-examples/master/nagios.pl) the plugin file. Cope it to `/usr/lib/nagios/plugins` and set its permissions to 0755. Also replace the values of $opt_domain and $opt_token as our own it refer to step 1.
+4. Create a file `/etc/nagios-plugins/config/slack.cfg` with contents below and replace the value of slack_channel to our own which is channel name :
+```bash
+hua@group21mgmt:/etc/puppet$ more /etc/nagios-plugins/config/slack.cfg
+define command {
+    command_name notify-service-by-slack
+    command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group21chanel -field \
+    HOSTALIAS="$HOSTNAME$" -field SERVICEDESC="$SERVICEDESC$" \
+    -field SERVICESTATE="$SERVICESTATE$" -field SERVICEOUTPUT="$SERVICEOUTPUT$" \
+    -field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+define command {
+    command_name notify-host-by-slack
+    command_line /usr/lib/nagios/plugins/nagios.pl -field slack_channel=#group21chanel -field \
+    HOSTALIAS="$HOSTNAME$" -field HOSTSTATE="$HOSTSTATE$" \
+    -field HOSTOUTPUT="$HOSTOUTPUT$" \
+    -field NOTIFICATIONTYPE="$NOTIFICATIONTYPE$"
+}
+```
