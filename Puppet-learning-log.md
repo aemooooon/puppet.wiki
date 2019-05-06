@@ -859,3 +859,7 @@ nagios_contact { 'wangh21':
     }
 ```
 6. Test: just change disk check rule from `/etc/puppet/modules/nrep/files/nrep.cfg`, this will make a problem.
+
+
+
+sudo apt-get --purge autoremove nagios-agent
