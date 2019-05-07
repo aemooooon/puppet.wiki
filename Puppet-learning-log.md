@@ -12,6 +12,7 @@
   * [Create Nagios module](#Create-Nagios-module)
   * [NRPE](#NRPE)
   * [Nagios Notifications](#Nagios-Notifications)
+  * [Bacula](#Bacula)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
@@ -860,6 +861,24 @@ nagios_contact { 'wangh21':
 ```
 6. Test: just change disk check rule from `/etc/puppet/modules/nrep/files/nrep.cfg`, this will make a problem.
 
+## Bacula
+Notes: based on backups server, if I had nagios package be installed. run `sudo apt-get --purge autoremove nagios` to remove it.
+1. `sudo apt-get install bacula-server` agree with SQLite Database, `sudo apt-get install bacula-client`
+2. location to `/etc/bacula/bacula-sd.conf`, find out `Device` section with name `FileChgr1-Dev1, FileChgr1-Dev2` and change the `Archive Device` to `/home/bacula/storage/dev1,/home/bacula/storage/dev2`
+3. location to `/etc/bacula/bacula-dir.conf`, find `Job` section with `RestoreFiles` and change the `Where` property to `/home/bacula/restores` and also change the `File` property to `/home/bacula/data-to-backup` in the `FileSet` section.
+4. run `service bacula-director reload`, `service bacula-sd restart`
+5. create folder like below structure and make dev1, dev2 owner to bacula.
+```
+├── bacula
+│   ├── data-to-backup
+│   │   
+│   │   
+│   │   
+│   ├── restores
+│   │   
+│   └── storage
+│       ├── dev1
+│       │   
+│       └── dev2
+``` 
 
-
-sudo apt-get --purge autoremove nagios-agent
