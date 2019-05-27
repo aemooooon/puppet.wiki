@@ -13,6 +13,9 @@
   * [NRPE](#NRPE)
   * [Nagios Notifications](#Nagios-Notifications)
   * [Bacula](#Bacula)
+  * [Database backup](#Database-backup)
+  * [DNS Update](#DNS-Update)
+  * [ownCloud](#ownCloud)
 
 ## Preparaton for puppet
 1. On all server edit file "/etc/dhcp/dhclient.conf" <br>
