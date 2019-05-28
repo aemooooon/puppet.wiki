@@ -903,3 +903,13 @@ Create a puppet module to backup MySQL via CRON run dumpdbfile command. Just put
         weekday => "*"
     }
 ```
+
+## DNS Update
+To avoid DHCP overwriting `/etc/resolv.conf`:
+Create a file `/etc/dhcp/dhclient-enter-hooks.d/nodnsupdate` with code underneath:
+```bash
+#!/bin/sh
+make_resolv_conf() {
+:
+}
+```
