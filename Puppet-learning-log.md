@@ -891,3 +891,15 @@ Notes: based on backups server, if I had nagios package be installed. run `sudo 
 10. Now it can test delete some file under the `/home/bacula/data-to-backup`.
 11. Enter `restore all` to restore in bconsole. pick option 5, and enter `done` to restore everything.
 12. Bacula will placed the restored files under /home/bacula/restores, verify that the files are correct before manually copying them to the desired location. what if you want to restore the files to their original locations? Start a new restore job as you did above. When you get to the `Yes/No/Mod` step, enter `mod`. Set the `Where` property of the restore to `nothing` or /. Now bacula will restore the files directly to their original locations. 
+
+## Backup Database
+Create a puppet module to backup MySQL via CRON run dumpdbfile command. Just put the code below on MariaDB module config.pp file as a section.
+```bash
+    cron {"dumpdbfile":
+        command => 'mysqldump --all-databases --add-drop-table > /home/hua/db-backup.sql',
+        user => root,
+        hour => 1,
+        minute => 20,
+        weekday => "*"
+    }
+```
