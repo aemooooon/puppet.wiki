@@ -742,7 +742,7 @@ class nagios::config {
 ```
 
 ### Troubleshooting Nagios Checks
-1. check the MariaDB server whether running correct.
+1. check the MariaDB server whether running correctly.
 
 > sudo -i # to entry root user to log on local MariaDB
 
@@ -910,6 +910,43 @@ Create a file `/etc/dhcp/dhclient-enter-hooks.d/nodnsupdate` with code underneat
 ```bash
 #!/bin/sh
 make_resolv_conf() {
-:
+        :
 }
+```
+
+## ownCloud
+1. sudo -i 
+2. mysql -u root
+3. GRANT ALL PRIVILEGES ON owncloud.* to ocuser@<app server address> identified by 'abc';
+
+4. curl https://download.owncloud.org/download/repositories/production/Ubuntu_16.04/Release.key | sudo apt-key add -
+5. echo 'deb http://download.owncloud.org/download/repositories/production/Ubuntu_16.04/ /' | sudo tee /etc/apt/sources.list.d/owncloud.list
+5. run apt-get update and install packages below:
+* apache2
+* libapache2-mod-php 
+* php-mysql 
+* php-mbstring 
+* php-gettext 
+* php-intl 
+* php-redis 
+* php-imagick 
+* php-igbinary 
+* php-gmp 
+* php-curl 
+* php-gd 
+* php-zip 
+* php-imap
+* php-ldap 
+* php-bz2 
+* php-phpseclib
+* owncloud-files
+* php-xml
+
+6. 
+```
+<VirtualHost *:80>
+    . . .
+    DocumentRoot /var/www/owncloud
+    . . .
+</VirtualHost>
 ```
