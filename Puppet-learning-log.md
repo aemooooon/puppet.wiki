@@ -727,7 +727,7 @@ class nagios::config {
         service_description => 'database servers',
         hostgroup_name => 'db-servers',
         target => '/etc/nagios3/conf.d/ppt_services.cfg',
-        check_command => 'check_mysql_cmdlinecred!nagios!mypasswd',
+        check_command => 'check_mysql_cmdlinecred!nagios!abc',
         max_check_attempts => 3,
         retry_check_interval => 1,
         normal_check_interval => 5,
@@ -738,7 +738,80 @@ class nagios::config {
         contact_groups => 'admins',
         mode => 0444,
     }
+    nagios_hostgroup { 'remote-disks':
+        target => '/etc/nagios3/conf.d/ppt_hostgroups.cfg',
+        alias => 'Remote Disks',
+        members => 'group21db.foo.org.nz, group21app.foo.org.nz, group21backups.foo.org.nz',
+        mode => 0444,
+    }
+    nagios_service { 'diskcheck':
+        service_description => 'remote disk check',
+        hostgroup_name => 'remote-disks',
+        target => '/etc/nagios3/conf.d/ppt_services.cfg',
+        check_command => 'check_nrpe_1arg!check_sda1',
+        max_check_attempts => 3,
+        retry_check_interval => 1,
+        normal_check_interval => 5,
+        check_period => '24x7',
+        notification_interval => 30,
+        notification_period => '24x7',
+        notification_options => 'w,u,c',
+        contact_groups => 'admins',
+        mode => 0444,
+    }
+   nagios_hostgroup { 'remote-http':
+        target => '/etc/nagios3/conf.d/ppt_hostgroups.cfg',
+        alias => 'Remote HTTP',
+        members => 'group21app.foo.org.nz',
+        mode => 0444,
+    } 
+    nagios_service { 'httpcheck':
+        service_description => 'remote http check',
+        hostgroup_name => 'remote-http',
+        target => '/etc/nagios3/conf.d/ppt_services.cfg',
+        check_command => 'check_http',
+        max_check_attempts => 3,
+        retry_check_interval => 1,
+        normal_check_interval => 5,
+        check_period => '24x7',
+        notification_interval => 30,
+        notification_period => '24x7',
+        notification_options => 'w,u,c',
+        contact_groups => 'admins',
+        mode => 0444,
+    }
+    nagios_contact { 'wangh21':
+        target => '/etc/nagios3/conf.d/ppt_contacts.cfg',
+        alias => 'Hua Wang',
+        service_notification_period => '24x7',
+        host_notification_period => '24x7',
+        service_notification_options => 'w,u,c,r',
+        host_notification_options => 'd,r',
+        service_notification_commands => 'notify-service-by-slack',
+        host_notification_commands => 'notify-host-by-slack',
+        email => 'root@localhost',
+	mode => 0444,
+    }
+    nagios_contact { 'kiselv1':
+        target => '/etc/nagios3/conf.d/ppt_contacts.cfg',
+        alias => 'Kiselv',
+        service_notification_period => '24x7',
+        host_notification_period => '24x7',
+        service_notification_options => 'w,u,c,r',
+        host_notification_options => 'd,r',
+        service_notification_commands => 'notify-service-by-slack',
+        host_notification_commands => 'notify-host-by-slack',
+        email => 'root@localhost',
+	mode => 0444,
+    }
+    nagios_contactgroup { 'sysadmins':
+        target => '/etc/nagios3/conf.d/ppt_contactgroups.cfg',
+        alias => 'Nagios Administrators',
+        members => 'wangh21, kiselv1',
+	mode => 0444,
+    }
 }
+
 ```
 
 ### Troubleshooting Nagios Checks
