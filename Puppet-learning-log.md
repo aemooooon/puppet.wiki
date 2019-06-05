@@ -1015,11 +1015,24 @@ make_resolv_conf() {
 * owncloud-files
 * php-xml
 
-6. 
+6. Create the file /etc/apache2/sites-available/owncloud.conf with the following contents:
 ```
-<VirtualHost *:80>
-    . . .
-    DocumentRoot /var/www/owncloud
-    . . .
-</VirtualHost>
+Alias /owncloud "/var/www/owncloud/"
+
+<Directory /var/www/owncloud/>
+Options +FollowSymlinks
+AllowOverride All
+
+<IfModule mod_dav.c>
+Dav off
+</IfModule>
+
+SetEnv HOME /var/www/owncloud
+SetEnv HTTP_HOME /var/www/owncloud
+</Directory>
 ```
+7. Create a symlink in /etc/apache2/sites-enabled that links to the file you just created.
+
+`sudo ln -s /etc/apache2/sites-available/owncloud.conf /etc/apache2/sites-enabled/owncloud.conf`
+
+8. Restart the apache2 service.
