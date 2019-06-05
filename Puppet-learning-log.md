@@ -990,7 +990,7 @@ make_resolv_conf() {
 ## ownCloud
 1. sudo -i 
 2. mysql -u root
-3. GRANT ALL PRIVILEGES ON owncloud.* to ocuser@<app server address> identified by 'abc';
+3. GRANT ALL PRIVILEGES ON owncloud.* to ocuser@\<app server address\> identified by 'abc';
 
 4. curl https://download.owncloud.org/download/repositories/production/Ubuntu_16.04/Release.key | sudo apt-key add -
 5. echo 'deb http://download.owncloud.org/download/repositories/production/Ubuntu_16.04/ /' | sudo tee /etc/apt/sources.list.d/owncloud.list
