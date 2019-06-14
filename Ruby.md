@@ -1,3 +1,4 @@
+# Ruby basic
 
 ```ruby
 # this is a single line comment
@@ -33,13 +34,15 @@ write_handler.close
 
 data_from_file=File.read("test.txt")
 puts "Data from File: " + data_from_file
+```
 
 # 加载其它的可执行rb文件
 
-load "otherRubyFile.rb"
+> load "otherRubyFile.rb"
 
 # 条件运算符
 
+```ruby
 Comparison: ==  !=  <  >  <=  >=
 Logical: && || ! and or not
 
@@ -84,7 +87,7 @@ puts (age >= 50) ? "old" : "young"
 ```
 
 
-#循环语句
+# 循环语句
 
 ```ruby
 
