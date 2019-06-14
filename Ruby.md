@@ -182,7 +182,7 @@ Add them 9
 
 Add them #{4+5}\n\n
 
-> multi line string
+multi line string
 
 multiline_string= <<EOM
 This is a very long string
@@ -192,6 +192,70 @@ EOM
 
 puts multiline_string
 
+
+first_name = "Hua"
+last_name = "Wang"
+
+full_name = first_name + last_name
+
+middle_name = "Tang"
+
+full_name = "#{first_name} #{middle_name} #{last_name}"
+
+puts full_name
+puts full_name.include?("Tang ")
+puts full_name.size
+
+puts "Vowels: " + full_name.count("aeiou").to_s
+puts "Consonants: "+ full_name.count("^aeiou").to_s # 计数不包含的
+
+puts full_name.start_with?("Wang")
+puts "Index: " + full_name.index("Tang").to_s
+
+puts "a == a" + ("a" == "a").to_s
+puts "\"a\".equal?(\"a\"): " +("a".equal?"a").to_s
+
+puts first_name.eql?first_name
+
+puts full_name.upcase
+puts full_name.downcase
+puts full_name.swapcase
+
+full_name="        " + full_name
+full_name=full_name.lstrip
+full_name=full_name.rstrip
+full_name=full_name.strip
+
+puts full_name.rjust(30, '.')
+puts full_name.ljust(30,'.')
+puts full_name.center(30,'.')
+
+puts full_name.chop # cut 1
+puts full_name.chomp('ang') # cut all we found
+
+puts full_name.delete("a")
+
+name_array=full_name.split(//)
+puts name_array
+
+name_array=full_name.split(/ /)
+puts name_array
+
+to_i # convert int
+to_f # convert float
+to_sym 
+
+# Escape sequences
+# \\ Backslash
+# \' Single-quote
+# \" Double-quote
+# \a Bell
+# \b Backspace
+# \f Formfeed
+# \n Newline
+# \r Carriage
+# \t Tab
+# \v Vertical tab
 
 
 ```
