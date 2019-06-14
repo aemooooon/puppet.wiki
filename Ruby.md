@@ -86,9 +86,10 @@ puts (age >= 50) ? "old" : "young"
 
 #循环语句
 
-> display even number from 0 to 100
-
 ```ruby
+
+#display even numbers from 0 to 100
+
 x=0
 loop do
   x += 1
@@ -139,10 +140,11 @@ def change_x(x)
 end
 change_x(x)
 puts "x = #{x}" # the result is 1 函数内部不会改变外部变量的值
-
+```
 
 # 异常
 
+```ruby
 print "Enter a Number"
 first_num = gets.to_i
 print "Enter another Number"
@@ -169,10 +171,11 @@ begin
 rescue ArgumentError
   puts "That is an impossible age"
 end
-
+```
 
 # String
 
+```ruby
 single quote and double quote:
 puts "Add them #{4+5}\n\n"
 puts 'Add them #{4+5}\n\n'
@@ -256,9 +259,11 @@ to_sym
 # \r Carriage
 # \t Tab
 # \v Vertical tab
+```
 
 # 类，属性，方法，继承
 
+```ruby
 class Animal
   def initialize
     puts "Creating a new animal"
