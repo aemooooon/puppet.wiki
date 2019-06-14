@@ -82,7 +82,7 @@ puts (age >= 50) ? "old" : "young"
 ```
 
 
-循环语句
+#循环语句
 
 > display even number from 0 to 100
 
@@ -119,5 +119,26 @@ groceries.each do |food|
   puts "Get some #{food}"
 end
 
+(0..5).each do |i|
+  puts "# #{i}"
+end
+
+# Function
+def add_nums(num_1, num_2)
+  return num_1.to_i + num_2.to_i
+end
+
+puts add_nums(3,4)
+
+
+x=1
+def change_x(x)
+  x=4
+end
+change_x(x)
+puts "x = #{x}" # the result is 1 函数内部不会改变外部变量的值
+
+
+# 异常
 
 ```
