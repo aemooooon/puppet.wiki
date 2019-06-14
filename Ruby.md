@@ -411,3 +411,14 @@ generic_bird=Bird.new
 generic_bird.tweet(Cardinal.new)
 generic_bird.tweet(Parrot.new)
 ```
+
+# Symbol
+```ruby
+:hua
+
+puts :hua
+puts :hua.to_s
+puts :hua.class
+puts :hua.object_id
+
+```
