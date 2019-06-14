@@ -166,4 +166,29 @@ begin
 rescue ArgumentError
   puts "That is an impossible age"
 end
+
+
+# String
+
+single quote and double quote:
+puts "Add them #{4+5}\n\n"
+puts 'Add them #{4+5}\n\n'
+
+output result:
+Add them 9
+
+Add them #{4+5}\n\n
+
+> multi line string
+
+multiline_string= <<EOM
+This is a very long string
+that contains interpolation
+like #{4+5} \n\n
+EOM
+
+puts multiline_string
+
+
+
 ```
