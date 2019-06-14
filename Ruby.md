@@ -10,7 +10,8 @@ print "Enter a Value: "
 first_number = gets.to_i # 转换成整数
 print "Enter another Value: "
 second_number = gets.to_i
-puts first_num.to_s + " + " + second_num.to_s + " = " + (first_number + second_number).to_s # 转换成字符串
+puts first_num.to_s + " + " + second_num.to_s + 
+" = " + (first_number + second_number).to_s # 转换成字符串
 
 # Arithmetic Operators
 + - * / %
