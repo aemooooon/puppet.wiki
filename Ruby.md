@@ -6,6 +6,9 @@
 multiple line comment
 =end
 
+puts # 换行
+print # 不换行
+
 print "Enter a Value: "
 first_number = gets.to_i # 转换成整数
 print "Enter another Value: "
@@ -91,4 +94,30 @@ loop do
   puts x
   break if x >= 100
 end
+
+y=1
+while y<=10
+  y+=1
+  next unless(y % 2)==0
+  puts y
+end
+
+a=1
+until a >= 10
+  a += 1
+  next unless (a  % 2) == 0
+  puts a
+end
+
+numbers = [1,2,3,4,5]
+for number in numbers
+  puts "#{number}, "
+end
+
+groceries=["bananas", "sweet potatoes", "pasta", "tomatoes"]
+groceries.each do |food|
+  puts "Get some #{food}"
+end
+
+
 ```
