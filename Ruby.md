@@ -320,5 +320,60 @@ max.name="Max"
 
 printf "%s goes %s \n", max.name, max.bark() # 格式化变量with字符串
 
+```
+# module
 
+> human.rb
+```ruby
+module Human
+  attr_accessor :name, :height, :weight
+
+  def run
+    puts self.name + " runs"
+  end
+end
+```
+
+> smart.rb
+```ruby
+module Smart
+  def act_smart
+    return "E = mc2"
+  end
+end
+```
+
+> main.rb
+```ruby
+require_relative "human"
+require_relative "smart"
+
+module Animal
+  def make_sound
+    puts "Grrrrr"
+  end
+end
+
+class Dog
+  include Animal
+end
+
+rover = Dog.new
+rover.make_sound
+
+class Scientist
+  include Human
+  prepend Smart
+
+  def act_smart
+    return "E=mc^2"
+  end
+end
+
+einstein=Scientist.new
+einstein.name="Albert"
+puts einstein.name
+einstein.run
+
+puts einstein.name + " says " + einstein.act_smart
 ```
