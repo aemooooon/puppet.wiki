@@ -51,6 +51,30 @@ else
   puts "Stay Home"
 end
 
+unless age > 4
+  puts "no school"
+else
+  puts "go to school"
+end
+
+puts "you are young" if age < 30
+
+print "Enter Greeting: "
+greeting = gets.chomp
+
+case greeting
+when "French","french"
+  puts "Bojour"
+  exit
+when "Spanish", "spanish"
+  puts "Hola"
+  exit
+else "English"
+  puts "Hello"
+end
+
+puts (age >= 50) ? "old" : "young"
+
 ```
 
 
@@ -64,7 +88,6 @@ loop do
   x += 1
   next unless (x % 2) == 0
   puts x
-  break if x >= 1
-00
+  break if x >= 100
 end
 ```
