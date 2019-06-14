@@ -3,7 +3,7 @@
 # this is a single line comment
 
 =begin
-here can be multiple line comment
+multiple line comment
 =end
 
 print "Enter a Value: "
@@ -29,6 +29,28 @@ write_handler.close
 
 data_from_file=File.read("test.txt")
 puts "Data from File: " + data_from_file
+
+# 加载其它的可执行rb文件
+load "otherRubyFile.rb"
+
+# 条件运算符
+Comparison: ==  !=  <  >  <=  >=
+Logical: && || ! and or not
+
+puts 5 <=> 10  # -1
+puts 5 <=> 5   # 0
+puts 10 <=> 5  # 1
+
+age = 12
+if (age >= 5) $=&& (age <= 6)
+  puts "You are in Kindergarten"
+elsif (age >= 7) && (age <= 13)
+  puts "You are in the middle school"
+  puts "Yeah"
+else
+  puts "Stay Home"
+end
+
 ```
 
 
@@ -42,6 +64,7 @@ loop do
   x += 1
   next unless (x % 2) == 0
   puts x
-  break if x >= 100
+  break if x >= 1
+00
 end
 ```
