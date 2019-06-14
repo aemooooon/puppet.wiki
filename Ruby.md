@@ -35,9 +35,11 @@ data_from_file=File.read("test.txt")
 puts "Data from File: " + data_from_file
 
 # 加载其它的可执行rb文件
+
 load "otherRubyFile.rb"
 
 # 条件运算符
+
 Comparison: ==  !=  <  >  <=  >=
 Logical: && || ! and or not
 
@@ -140,6 +142,7 @@ puts "x = #{x}" # the result is 1 函数内部不会改变外部变量的值
 
 
 # 异常
+
 print "Enter a Number"
 first_num = gets.to_i
 print "Enter another Number"
