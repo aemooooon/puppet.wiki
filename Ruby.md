@@ -422,3 +422,40 @@ puts :hua.class
 puts :hua.object_id
 
 ```
+
+# 数组 Array
+```ruby
+array_1 = Array.new
+array_2 = Array.new(5)
+array_3 = Array.new(5, "empty")
+array_4 = [1,"two",3,5.5]
+
+puts array_1
+puts array_2
+puts array_3 # 5个元素，每一个都默认是“empty”
+puts array_4
+
+puts array_4[1,3].join("-") #从第一个索引开始，连续join 3个元素
+puts array_4.values_at(0,1,3).join("~")
+
+array_4.unshift(0) # 从头部添加元素
+array_4.shift() # 从头部删除元素
+
+array_4.push(100,200) # push 或者 << 表示添加元素到尾部 
+array_4.pop # 从尾部删除元素
+
+array_4.concat([10,20,30])
+puts array_4.to_s
+puts "Array size: "+ array_4.size().to_s
+puts "Array contains 100: " + array_4.include?(100).to_s
+puts "how many 100s: "+ array_4.count(100).to_s
+puts "Array empty: "+ array_4.empty?.to_s
+
+puts array_4.join("~")
+p array_4 # p把数组的格式也一起打印出，看起来比较友好
+
+array_4.each do |v|
+  print v
+end
+
+```
