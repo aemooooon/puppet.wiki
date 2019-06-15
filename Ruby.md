@@ -26,15 +26,22 @@ puts ["a","b","c"].calss
 
 # CONSTANT
 A=3.1415926
+```
 
-# File
+# 文件操作
 write_handler = File.new("test.txt", "w")
 write_handler.puts("Hello ruby file").to_s
 write_handler.close
 
 data_from_file=File.read("test.txt")
 puts "Data from File: " + data_from_file
-```
+
+write_handler = File.new("test.txt", "a") # 追加内容
+write_handler.puts "new content"
+write_handler.close
+
+
+
 
 # 加载其它的可执行rb文件
 
