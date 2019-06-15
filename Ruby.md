@@ -459,3 +459,33 @@ array_4.each do |v|
 end
 
 ```
+
+# Hash key value
+```ruby
+number_hash = {"PI"=> 3.14, "Glolden" => 1.618, "e" => 2.718 }
+puts number_hash["PI"]
+
+superheroes = Hash["Clark Kent", "Superman", "Bruce Wayne", "Batman"]
+
+puts superheroes["Clark Kent"]
+
+superheroes["Barry Allen"]="Flask"
+
+samp_hash = Hash.new("No such Key")
+puts samp_hash["Dog"]
+
+superheroines=Hash["Lisa Model", "Aquagirl", "Betty Kane", "Batgirl"]
+
+superheroes.update(superheroines) # merge 
+
+superheroes.each do |key, value|
+  puts key.to_s + " : " +value
+end
+
+superheroes.has_key?("Lisa Model")
+superheroes.has_value?("Aquagirl")
+superheroes.empty?.to_s
+superheroes.size.to_s
+
+superheroes.delete("Barry Allen")
+```
