@@ -29,6 +29,7 @@ A=3.1415926
 ```
 
 # 文件操作
+```ruby
 write_handler = File.new("test.txt", "w")
 write_handler.puts("Hello ruby file").to_s
 write_handler.close
@@ -41,7 +42,22 @@ write_handler.puts "new content"
 write_handler.close
 
 
+file=File.new("aemon.txt","w")
 
+file.puts "hua,English,swimming,1000"
+file.puts "ke,Chinese,jump,800"
+file.puts "ting,French,run,99"
+file.puts "li,German,fly,387"
+file.close
+
+File.open("aemon.txt") do |record|
+  record.each do |item|
+    name,lang,spec,sales=item.chomp.split(',')
+    puts "#{name} was an #{lang} author that spec #{spec} with #{sales}"
+  end
+end
+
+```
 
 # 加载其它的可执行rb文件
 
