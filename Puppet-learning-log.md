@@ -478,6 +478,13 @@ certname=group00mgmt.foo.org.nz
 ```
 
 ## Create SSH module
+```bash
+# normal procedual
+* openssh-server
+* ssh-keygen -t RSA 4096 on client
+* ssh-copy-id remote-user@remote-server-hostname on client
+* ssh remote-user@remote-server-hostname onclient
+```
 The "ssh" module all procedures same as MariaDB, just refer it. The difference is that we need put the ssh Authorized_Keys file with local computer public key as I record the common procedure before on wiki pages. Also list the "sshd_config" file below:
 ```bash
 # Package generated configuration file
