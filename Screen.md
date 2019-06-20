@@ -1,7 +1,7 @@
 ```bash
-make a new: screen -S newName
-detach current: CTRL+A and CTRL+D
-List all: screen -list
-reattach: screen -r, screen -d -r ID
-remove dead: screen -wipe
+screen -S newName # make a new
+CTRL+A and CTRL+D # detach current
+screen -list # List all
+screen -r, screen -d -r ID 
+screen -wipe # remove dead
 ```
