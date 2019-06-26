@@ -1,4 +1,4 @@
-```mongo
+```javascript
 mongo "mongodb+srv://cluster0-kiebx.mongodb.net/test" --username <username>
 
 show dbs
